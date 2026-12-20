@@ -1350,6 +1350,28 @@ table.tm7 td .ltrx{font-weight:800;white-space:nowrap}
 #xg .xl-g td{height:21px!important;font-size:14.5px}
 #t-dep .dg9 .gx,#t-dep .dg9 .gy{font-size:16px;fill:#2f3b5c}#t-dep .dg9 .lb{font-size:19px}
 .wt9 .ct9.big caption{font-size:18px}
+
+/* click by click: every part flies in */
+@keyframes flyR{0%{opacity:0;translate:420px 0;rotate:7deg}70%{translate:-14px 0;rotate:-1.2deg}100%{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes flyL{0%{opacity:0;translate:-420px 0;rotate:-7deg}70%{translate:14px 0;rotate:1.2deg}100%{opacity:1;translate:0 0;rotate:0deg}}
+@keyframes flyU{0%{opacity:0;translate:0 200px;scale:.6}70%{translate:0 -12px;scale:1.04}100%{opacity:1;translate:0 0;scale:1}}
+@keyframes popIn{0%{opacity:0;scale:.2;rotate:-12deg}70%{scale:1.08;rotate:2deg}100%{opacity:1;scale:1;rotate:0deg}}
+@media screen and (prefers-reduced-motion:no-preference){
+ .slide .st:not(tr):not(.fe):not(.fn).show{animation:flyR .7s cubic-bezier(.2,.8,.3,1) both}
+ .slide .st:not(tr):not(.fe):not(.fn):nth-of-type(2n).show{animation-name:flyL}
+ .slide .st:not(tr):not(.fe):not(.fn):nth-of-type(3n).show{animation-name:flyU}
+ .slide .wc9.show,.slide .bk9.show,.slide .kp9.show{animation-name:popIn!important}
+ .slide tr.st.show td{animation:flyR .55s ease both}
+ .slide tr.st.show td:nth-child(2){animation-delay:.09s}.slide tr.st.show td:nth-child(3){animation-delay:.18s}.slide tr.st.show td:nth-child(n+4){animation-delay:.27s}
+ #p-1.on li,#p-2.on li,#p-3.on li,#p-4.on li,#p-5.on li,#s-end.on li{animation:flyR .7s ease both}
+ #p-1.on li:nth-child(2),#p-2.on li:nth-child(2),#p-3.on li:nth-child(2),#p-4.on li:nth-child(2),#p-5.on li:nth-child(2),#s-end.on li:nth-child(2){animation-delay:.35s}
+ #p-1.on li:nth-child(3),#p-2.on li:nth-child(3),#p-3.on li:nth-child(3),#p-4.on li:nth-child(3),#p-5.on li:nth-child(3),#s-end.on li:nth-child(3){animation-delay:.7s}
+ #p-1.on li:nth-child(n+4),#p-2.on li:nth-child(n+4),#p-3.on li:nth-child(n+4),#p-4.on li:nth-child(n+4),#p-5.on li:nth-child(n+4),#s-end.on li:nth-child(n+4){animation-delay:1.05s}
+ .q9l .o{animation:none}.slide.on .q9l .o{animation:flyL .5s ease both}
+ .slide.on .q9l .o:nth-child(2){animation-delay:.1s}.slide.on .q9l .o:nth-child(3){animation-delay:.2s}.slide.on .q9l .o:nth-child(4){animation-delay:.3s}.slide.on .q9l .o:nth-child(5){animation-delay:.4s}
+ .slide .msol .mst.on{animation:popIn .5s ease both}
+}
+.fly9{position:fixed;z-index:999;pointer-events:none;font-size:34px;line-height:1;will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -2331,6 +2353,22 @@ document.querySelectorAll('.xlq .sheet').forEach(h=>{const st={sev:0};
 document.querySelectorAll('.q9l').forEach(m=>{const li=[...m.querySelectorAll('.w li')];
  m.addEventListener('click',e=>{const o=e.target.closest('.o');if(o&&!m.querySelector('.w li.sel'))li[+o.dataset.i].classList.add('sel');
   const b=e.target.closest('.wall');if(b){e.stopPropagation();b.textContent=m.querySelector('.w').classList.toggle('all')?'רק התשובה שבחרתם והנכונה':'להסברים של כל התשובות';}});});
+
+/* flying things: a burst for a correct answer, and when a slide is complete */
+(()=>{const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const burst=(x,y,set,n)=>{if(calm)return;for(let i=0;i<n;i++){const s=document.createElement('span');s.className='fly9';s.textContent=set[i%set.length];
+   s.style.left=x+'px';s.style.top=y+'px';document.body.appendChild(s);
+   const a=-Math.PI*(.12+.76*Math.random()),v=170+Math.random()*260,dx=Math.cos(a)*v,dy=Math.sin(a)*v,r=Math.random()*540-270;
+   s.animate([{transform:'translate(0,0) scale(.4)',opacity:0},{transform:`translate(${dx*.7}px,${dy}px) rotate(${r/2}deg) scale(1.1)`,opacity:1,offset:.45},
+     {transform:`translate(${dx}px,${dy+260}px) rotate(${r}deg) scale(.9)`,opacity:0}],{duration:1300+Math.random()*600,easing:'ease-out',delay:i*18}).onfinish=()=>s.remove();}};
+ document.addEventListener('click',e=>{const o=e.target.closest('.q9l .o');if(!o)return;const q=o.closest('.q9l');
+   if(+o.dataset.i===+q.dataset.a){const b=o.getBoundingClientRect();burst(b.left+b.width/2,b.top,['⭐','🪙','🎉','✨','🐖'],22);}},true);
+ const done=new WeakSet();
+ new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(!(t.classList&&t.classList.contains('st')&&t.classList.contains('show')))continue;
+   const sl=t.closest('.slide');if(!sl||!sl.classList.contains('on')||done.has(sl))continue;
+   const all=[...sl.querySelectorAll('.st')];if(all.length<3||!all.every(x=>x.classList.contains('show')))continue;done.add(sl);
+   const k=sl.getBoundingClientRect();setTimeout(()=>burst(k.left+90,k.bottom-90,['✨','📦','🪙','⭐'],10),450);}})
+  .observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});})();
 
 /* lesson 7 only: every content slide (.afit) is zoomed up until it reaches the footer, counting hidden reveals (they keep their space);
    the search stops where a table cell would clip a number. Refit when fonts arrive. */
