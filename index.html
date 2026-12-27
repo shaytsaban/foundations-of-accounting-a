@@ -56,6 +56,7 @@ h2.sec:before{content:"";width:34px;height:5px;border-radius:5px;background:var(
 .lec-n{flex:none;width:64px;height:64px;border-radius:18px;background:var(--navy2);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:800}
 .lec-head h3{font-size:26px;line-height:1.25;font-weight:800}
 .lec-head .sub{color:var(--mut);font-size:16px}
+.stopat{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.stopat a{flex:1 1 300px;border:2px solid #cfd8ea;background:#f3f6fd;color:var(--navy2);border-radius:12px;padding:9px 14px;font-size:16.5px;line-height:1.45;text-decoration:none}.stopat .go{background:#fff1c9;border-color:#f0c64a}
 .lec-body{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;padding:14px 30px 30px}
 .lec-body h4{font-size:18px;margin-bottom:8px;color:var(--navy2)}
 .learn{list-style:none}
@@ -565,7 +566,7 @@ footer{margin-top:60px;background:var(--navy);color:#c8d4f2;padding:40px 0}
             <li><b>מהו רכוש קבוע, ומה בעלותו.</b> פריט מוחשי שמשמש את החברה יותר משנה; מחיר הקנייה ועוד כל עלות חיונית עד שהפריט במקום ובמצב שמיש; והפחת מתחיל ביום הזמינות לשימוש.</li>
             <li><b>פחת בשיטת הקו הישר.</b> <span dir="ltr">D = (I0 - IG) / n</span>, פחת נצבר ועלות מופחתת במאזן, הוצאות פחת ברווח והפסד, שנה חלקית (חודשים / 12), ומבנה שבו הקרקע מטופלת כשייר.</li>
             <li><b>מכירת רכוש קבוע.</b> פחת עד ערב המכירה, איפוס העלות והפחת הנצבר, ורווח או הפסד הון = תמורה פחות עלות מופחתת. בלוח ובחישוב מקוצר, ואיפה מופיע בדוחות.</li>
-            <li><b>ברמה עיונית בלבד, בשיעור 10:</b> שיטות פחת אחרות, שינוי אומדן ושיפור מול אחזקה. בלי חישוב, כסעיפים מילוליים בתוך שאלת המסה. החישוב נדרש בקו ישר בלבד.</li>
+            <li><b>ברמה עיונית בלבד, במפגשים 10+11:</b> שיטות פחת אחרות, שינוי אומדן ושיפור מול אחזקה. בלי חישוב, כסעיפים מילוליים בתוך שאלת המסה. החישוב נדרש בקו ישר בלבד.</li>
             <li><b>שקפי ריכוז ועצירות ״מה למדנו״</b> אחרי כל חלק, שקף סיכום לכל השיעור, ובסוף תרגול עצמי: גיליון ושלוש שאלות, עם פתרון מלא.</li>
           </ul>
           <div class="exbox">
@@ -774,22 +775,23 @@ footer{margin-top:60px;background:var(--navy);color:#c8d4f2;padding:40px 0}
 
     <article class="lec" id="lecture-10">
       <div class="lec-head">
-        <div class="lec-n">10</div>
+        <div class="lec-n" style="font-size:21px">10+11</div>
         <div>
-          <h3>מבחן לדוגמה, מתחילתו ועד סופו <span class="draft">טיוטה</span></h3>
-          <div class="sub">27.12.2026 · כל השיעור הוא מבחן אחד: 20 שאלות במבנה המשוער של הבחינה, פתרון מלא לכל שאלה, ודף הנוסחאות שאושר</div>
+          <h3>מפגשים 10+11: מבחן לדוגמה, מתחילתו ועד סופו <span class="draft">טיוטה</span></h3>
+          <div class="sub">מבחן אחד על פני שני מפגשים, במצגת אחת: 20 שאלות במבנה המשוער של הבחינה, פתרון מלא לכל שאלה, ודף הנוסחאות שאושר</div>
+          <div class="stopat"><a href="lectures/lecture-10/presentation.html#s-gym" target="_blank" rel="noopener">📍 <b>מפגש 10 (27.12.2026) הסתיים בשקף 24:</b> הקריקטורה בחדר הכושר, מיד אחרי שאלה 8</a><a class="go" href="lectures/lecture-10/presentation.html#s-imp" target="_blank" rel="noopener">▶ <b>מפגש 11 ממשיך משקף 25:</b> הדגש שלפני שאלה 9. לחיצה פותחת את המצגת בדיוק שם</a></div>
         </div>
       </div>
       <div class="lec-body">
         <div>
           <div class="hwwarn">⚠️ <b>המבחן לדוגמה הוא טיוטה, ולא נוסח סופי.</b> מבנה הבחינה משוער, וייתכנו שינויים. לבקשתכם, וכדי להקל את ההיערכות, הוא מועלה כבר עכשיו. הקובע הוא מה שיפורסם במודל.</div>
           <div class="hwwarn" style="margin-top:8px">📄 <b>דף הנוסחאות כבר אושר, ואמור להיות סופי.</b> הוא מצורף לבחינה, ואי אפשר להשתמש בדף עזר מהבית. מידע מלא יימסר לאחר שהבחינה תישלח להדפסה.</div>
-          <h4>מה עושים בשיעור</h4>
+          <h4>מה עושים בשני המפגשים</h4>
           <ul class="learn">
             <li><b>חלק א׳, שאלות 1 עד 10: רשימה אחת לכולן.</b> ״מצפה ספורט״, 39 יתרות ונתונים נוספים: סיווג, רווח גולמי, הוצאות הנהלה וכלליות, התחייבויות שוטפות, ושלושה חילוצים: ההפרשה לתחילת השנה, עלויות הנפקה והעודפים לתחילת השנה. החילוץ האחרון מוצג גם לאט, צעד אחר צעד, עם חיצים.</li>
             <li><b>חלק ב׳, שאלות 11 עד 20: שאלות נפרדות.</b> משוואת המאזן, מבנה רווח והפסד, יתרות חתך, לקוחות וגיול, רכוש קבוע ומכירתו, הון עצמי, והיגדים על כל הקורס.</li>
             <li><b>ארבעה דגשים עיוניים, במילים בלבד, בלי חישוב.</b> הנמוך מבין עלות לשווי מימוש נטו, השבחה, שינוי אומדן ושיטות פחת אחרות. לפני כל שאלה עיונית יש שקף קצר שמסביר את הכלל.</li>
-            <li><b>לוח עיפרון לכל שאלה.</b> הכפתור ״פותרים בעיפרון״ פותח לוח שבו עיפרון כותב את הפתרון בכתב יד, צעד אחד בכל לחיצה, ומצייר חיצים ועיגולים. בצד: מה ביקשו, הגדרה עם דוגמה, תזכורת, ומה לא לבלבל.</li>
+            <li><b>לוח עיפרון לכל שאלה.</b> הכפתור ״פותרים בעיפרון״ פותח לוח שבו עיפרון כותב את הפתרון בכתב יד, צעד אחד בכל לחיצה, ומצייר חיצים ועיגולים. ליד כל מספר כתוב בכתב יד מה הוא מייצג. בצד: מה ביקשו, הגדרה עם דוגמה, תזכורת, ומה לא לבלבל.</li>
             <li><b>שאלה 7 נפתרת בשתי דרכים.</b> <a href="lectures/lecture-10/presentation.html#s-re7" target="_blank" rel="noopener">במשוואה אחת</a>, או <a href="lectures/lecture-10/presentation.html#s-re7b" target="_blank" rel="noopener">בשני שלבים</a>: קודם העודפים לסוף השנה, ואז לתחילתה. בוחרים את הדרך הנוחה.</li>
             <li><b>שכחתם מושג?</b> <a href="lectures/lecture-10/presentation.html#s-mem" target="_blank" rel="noopener">כרטיס זיכרון</a> של חמישה דברים שכולם מתבלבלים בהם. ו<a href="lectures/lecture-10/presentation.html#s-full" target="_blank" rel="noopener">שני הדוחות המלאים</a> נבנים מול העיניים, עם החץ מסך הנכסים אל סך ההתחייבויות וההון.</li>
             <li><b>דף הנוסחאות בתוך המצגת.</b> צילומי מסך של הדף שאושר, ובכל שאלה כפתור שפותח בדיוק את המסגרת המתאימה.</li>
@@ -837,10 +839,12 @@ footer{margin-top:60px;background:var(--navy);color:#c8d4f2;padding:40px 0}
         </div>
       </div>
       <div class="rec" id="recording-10">
-        <h4>הקלטת השיעור</h4>
+        <h4>הקלטת מפגש 10, 27.12.2026</h4>
+        <p style="margin:-4px 0 10px;font-size:14px;color:var(--mut)">לבקשת הייטקס, נאיה ומיכל, מעלה מהר מהר הפעם</p>
         <div class="recbox" id="recbox10">
-          <div class="recph"><div><div class="big">🎥</div><b>ההקלטה תתווסף כאן</b>הקלטת שיעור 10, אחרי המפגש.</div></div>
+          <div class="recph"><div><div class="big">🎥</div><b>ההקלטה תתווסף כאן</b>הקלטת מפגש 10.</div></div>
         </div>
+        <p style="margin:10px 0 0;font-size:15px;color:var(--mut)">הקלטת מפגש 11 תתווסף כאן אחרי המפגש.</p>
       </div>
     </article>
 
@@ -874,7 +878,8 @@ var RECORDINGS = {
   "recbox6": "https://youtu.be/W4UvXUeCVGE",  // הקלטת שיעור 6, 22.11.2026
   "recbox7": "https://youtu.be/amyVtOwpNSo",  // הקלטת שיעור 7, 29.11.2026
   "recbox8": "https://youtu.be/vAbz8gTt9QA",  // הקלטת שיעור 8, 13.12.2026
-  "recbox9": "https://youtu.be/cpigK0IlpYg"   // הקלטת שיעור 9, 20.12.2026
+  "recbox9": "https://youtu.be/cpigK0IlpYg",  // הקלטת שיעור 9, 20.12.2026
+  "recbox10": "https://youtu.be/z4TDMNlSAt4"  // הקלטת שיעור 10, 27.12.2026
 };
 function toEmbed(u){
   try{
